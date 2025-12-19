@@ -75,3 +75,14 @@ st.sidebar.info("Gunakan menu ini untuk tracking pendukung.")
 if st.sidebar.button("Generate IP Logger"):
     st.sidebar.code("https://iplogger.org/", language="text")
     st.sidebar.write("Kirim link iplogger ke target, lalu masukkan IP-nya di sini nanti.")
+st.subheader("📧 Email Discovery (Manual Scout)")
+clean_num = num_input.replace('+', '')
+
+email_targets = {
+    "🔍 Cek Sensor Email di Google": f"https://accounts.google.com/signin/v2/recoveryidentifier?flowName=GlifWebSignIn&flowEntry=ServiceLogin",
+    "🕵️ Cari Email via Username (EPIOS)": f"https://epieos.com/?q={clean_num}",
+    "⚡ Cek Akun Terdaftar (Holehe Web)": f"https://www.social-searcher.com/social-networks-search/?q={num_input}"
+}
+
+for name, link in email_targets.items():
+    st.markdown(f"**[{name}]({link})**")
